@@ -1,0 +1,9 @@
+http:
+  routers:
+    drive:
+      rule: "Host(`drive.hypario.fr`)"
+      entryPoints:
+        - websecure
+      service: drive
+      tls:
+        certResolver: letsencryptresolver

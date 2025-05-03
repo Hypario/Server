@@ -1,0 +1,17 @@
+http:
+  routers:
+    traefik:
+      rule: "Host(`traefik.hypario.fr`)"
+      entryPoints:
+        - websecure
+      service: api@internal
+      tls:
+        certResolver: letsencryptresolver
+      middlewares:
+        - traefik-auth
+
+  middlewares:
+    traefik-auth:
+      basicAuth:
+        users:
+          - "Hypario:$2y$05$J10ZAyLS3OCGYZ87DlkkFO.bg6whXzldD3HUXRhshamT3bA8jGV/u"

@@ -1,0 +1,32 @@
+log:
+  level: DEBUG
+
+entryPoints:
+  web:
+    address: ":80"
+    http:
+      redirections:
+        entryPoint:
+          to: websecure
+          scheme: https
+  websecure:
+    address: ":443"
+
+providers:
+  docker:
+    exposedByDefault: false
+  file:
+    directory: "/etc/traefik/dynamic"
+    watch: true
+
+certificatesResolvers:
+  letsencryptresolver:
+    acme:
+      email: fabienduterte@mailfence.com
+      storage: "/letsencrypt/acme.json"
+      httpChallenge:
+        entryPoint: web
+      tlsChallenge: true
+
+api:
+  dashboard: true
