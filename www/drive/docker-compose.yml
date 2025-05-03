@@ -1,14 +1,13 @@
 services:
   drive:
     image: "filebrowser/filebrowser:v2.29.0"
-    container_name: "myDrive"
+    container_name: "drive"
     restart: unless-stopped
     networks:
       - traefik
     volumes:
-      - "/var/lib/filebrowser/filebrowser.db:/database.db"
-      - "/var/lib/filebrowser/settings.json:/settings.json"
-      - "/srv/www/filebrowser/root:/srv"
+      - "/var/lib/drive/filebrowser.db:/database.db"  # contains the database
+      - "./data:/srv" # contains files inside the drive
 networks:
   traefik:
     external: true
