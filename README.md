@@ -2,7 +2,7 @@
 
 Every file in this repository is a part of the architecture of the project.
 
-- /srv
+- /srv (this project)
   - /www
     - /traefik
       - /config (traefik.yml and dynamic.yml)
