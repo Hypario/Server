@@ -24,3 +24,10 @@ Every file in this repository is a part of the architecture of the project.
     - /drive
       - filebrowser.db (the database of drive)
     - /portainer (portainer data) 
+
+# needed
+
+```bash
+docker network create --driver bridge traefik
+docker network create --driver bridge --subnet 10.10.10.0/24 wireguard
+```

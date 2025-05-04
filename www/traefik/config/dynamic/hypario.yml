@@ -1,0 +1,13 @@
+http:
+  routers:
+    kuma:
+      rule: "Host(`hypario.fr`)"
+      entryPoints:
+        - websecure
+      service: kuma
+      tls:
+        certResolver: letsencryptresolver
+        domains:
+          - main: "hypario.fr"
+            sans:
+              - "*.hypario.fr"

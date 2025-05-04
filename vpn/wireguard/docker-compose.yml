@@ -1,10 +1,14 @@
 services:
   wireguard:
+    depends_on:
+      - pihole
     image: ghcr.io/linuxserver/wireguard
     container_name: wireguard
     cap_add:
       - NET_ADMIN
       - SYS_MODULE
+    env_file:
+      - ./.env
     environment:
       - PUID=${PUID:-1000}
       - PGID=${PGID:-1000}
@@ -15,10 +19,68 @@ services:
       - PEERDNS=${PEERDNS:-auto}
       - INTERNAL_SUBNET=${INTERNAL_SUBNET:-10.10.10.0}
     volumes:
-      - ./config:/config
+      - ./config/wireguard:/config
       - /lib/modules:/lib/modules
     ports:
-        - ${SERVER_PORT}:${SERVER_PORT}/udp
+      - ${SERVER_PORT}:${SERVER_PORT}/udp
+    networks:
+      wireguard:
+        ipv4_address: ${INTERNAL_WIREGUARD_IP:-10.10.10.3}
+      traefik:
     sysctls:
-        - net.ipv4.conf.all.src_valid_mark=1
+      - net.ipv4.conf.all.src_valid_mark=1
     restart: unless-stopped
+
+  wireguard-ui:
+    depends_on:
+      - wireguard
+    image: ngoduykhanh/wireguard-ui
+    container_name: wireguard-ui
+    cap_add:
+      - NET_ADMIN
+    network_mode: service:wireguard
+    env_file:
+      - ./.env
+    environment:
+      - WGUI_USERNAME=${WGUI_USERNAME:-admin}
+      - WGUI_PASSWORD=${WGUI_PASSWORD:-yourpassword}
+      - WGUI_MANAGE_START=true
+      - WGUI_MANAGE_RESTART=true
+    logging:
+      driver: json-file
+      options:
+        max-size: 50m
+    volumes:
+      - ./data/wireguard-ui:/app/db
+      - ./config/wireguard-ui/etc:/etc/wireguard
+    restart: unless-stopped
+
+  pihole:
+    image: pihole/pihole
+    container_name: pihole
+    cap_add:
+      - NET_ADMIN
+    env_file:
+      - ./.env
+    environment:
+      - TZ=${TIMEZONE:-Europe/Paris}
+      - FTLCONF_webserver_api_password=${PIHOLE_PASSWORD:-yourpassword}
+      - ServerIP={INTERNAL_PIHOLE_IP:-10.10.10.100}
+    volumes:
+      - ./config/pihole:/etc/pihole
+      - ./data/dnsmasq.d/:/etc/dnsmasq.d/
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+    dns:
+      - 127.0.0.1
+    networks:
+      wireguard:
+        ipv4_address: 10.10.10.100
+      traefik:
+
+networks:
+  traefik:
+    external: true
+  wireguard:
+    external: true

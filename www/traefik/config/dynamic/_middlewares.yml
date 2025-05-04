@@ -1,0 +1,6 @@
+http:
+  middlewares:
+    vpn-only:
+      ipWhiteList:
+        sourceRange:
+          - "10.10.10.0/24"

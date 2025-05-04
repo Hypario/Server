@@ -1,0 +1,11 @@
+http:
+  routers:
+    pihole:
+      rule: "Host(`pihole.hypario.fr`)"
+      entryPoints:
+        - websecure
+      service: pihole
+      tls:
+        certResolver: letsencryptresolver
+      middlewares:
+        - vpn-only

@@ -4,6 +4,8 @@ log:
 entryPoints:
   web:
     address: ":80"
+    forwardedHeaders:
+      insecure: true
     http:
       redirections:
         entryPoint:
@@ -24,9 +26,9 @@ certificatesResolvers:
     acme:
       email: fabienduterte@mailfence.com
       storage: "/letsencrypt/acme.json"
-      httpChallenge:
-        entryPoint: web
-      tlsChallenge: true
+      dnsChallenge:
+        provider: ovh
+        delayBeforeCheck: 10
 
 api:
   dashboard: true

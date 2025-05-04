@@ -1,5 +1,7 @@
 services:
   portainer:
+    depends_on:
+      - traefik
     image: portainer/portainer-ce:latest
     container_name: "portainer"
     restart: always

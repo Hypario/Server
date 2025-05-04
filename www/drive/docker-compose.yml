@@ -1,5 +1,7 @@
 services:
   drive:
+    depends_on:
+      - traefik
     image: "filebrowser/filebrowser:v2.29.0"
     container_name: "drive"
     restart: unless-stopped

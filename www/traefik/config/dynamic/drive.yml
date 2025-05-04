@@ -7,9 +7,3 @@ http:
       service: drive
       tls:
         certResolver: letsencryptresolver
-
-  services:
-    drive:
-      loadBalancer:
-        servers:
-          - url: "http://drive:80" 

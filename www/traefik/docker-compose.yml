@@ -1,13 +1,24 @@
 services:
   traefik:
+    depends_on:
+      - wireguard
     image: "traefik:v2.9"
     container_name: "traefik"
     restart: unless-stopped
     ports:
       - "80:80"
       - "443:443"
+    env_file:
+      - ./.env
+    environment:
+      - OVH_ENDPOINT=${OVH_ENDPOINT:-ovh-eu}
+      - OVH_APPLICATION_KEY=${OVH_APPLICATION_KEY:-your_ovh_application_key}
+      - OVH_APPLICATION_SECRET=${OVH_APPLICATION_SECRET:-your_ovh_application_secret}
+      - OVH_CONSUMER_KEY=${OVH_CONSUMER_KEY:-your_ovh_consumer_key}
     networks:
-      - traefik
+      wireguard:
+        ipv4_address: ${WIREGUARD_IP:-10.10.10.4}
+      traefik:
     volumes:
       - "/var/run/docker.sock:/var/run/docker.sock:ro"
       - "./traefik-certificates:/letsencrypt"

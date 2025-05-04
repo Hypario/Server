@@ -1,0 +1,7 @@
+http:
+  services:
+
+    pihole:
+      loadBalancer:
+        servers:
+          - url: "http://pihole:80"

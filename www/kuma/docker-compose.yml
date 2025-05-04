@@ -1,0 +1,16 @@
+services:
+  kuma:
+    depends_on:
+      - traefik
+    image: louislam/uptime-kuma:1
+    container_name: kuma
+    restart: always
+    networks:
+      - traefik
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock:ro"
+      - ./data:/app/data
+
+networks:
+  traefik:
+    external: true

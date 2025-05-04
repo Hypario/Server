@@ -1,0 +1,6 @@
+include:
+  - ./vpn/wireguard/docker-compose.yml
+  - ./www/traefik/docker-compose.yml
+  - ./www/drive/docker-compose.yml
+  - ./www/portainer/docker-compose.yml
+  - ./www/kuma/docker-compose.yml
