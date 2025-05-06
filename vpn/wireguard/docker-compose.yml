@@ -31,30 +31,6 @@ services:
       - net.ipv4.conf.all.src_valid_mark=1
     restart: unless-stopped
 
-  wireguard-ui:
-    depends_on:
-      - wireguard
-    image: ngoduykhanh/wireguard-ui
-    container_name: wireguard-ui
-    cap_add:
-      - NET_ADMIN
-    network_mode: service:wireguard
-    env_file:
-      - ./.env
-    environment:
-      - WGUI_USERNAME=${WGUI_USERNAME:-admin}
-      - WGUI_PASSWORD=${WGUI_PASSWORD:-yourpassword}
-      - WGUI_MANAGE_START=true
-      - WGUI_MANAGE_RESTART=true
-    logging:
-      driver: json-file
-      options:
-        max-size: 50m
-    volumes:
-      - ./data/wireguard-ui:/app/db
-      - ./config/wireguard:/etc/wireguard
-    restart: unless-stopped
-
   pihole:
     image: pihole/pihole
     container_name: pihole
