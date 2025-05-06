@@ -1,6 +1,11 @@
 http:
   services:
 
+    wireguard:
+      loadBalancer:
+        servers:
+          - url: "http://wireguard:5000"
+
     pihole:
       loadBalancer:
         servers:

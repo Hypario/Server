@@ -1,5 +1,16 @@
 http:
   routers:
+
+    wireguard:
+      rule: "Host(`wireguard-ui.hypario.fr`)"
+      entryPoints:
+        - websecure
+      service: wireguard
+      tls:
+        certResolver: letsencryptresolver
+      middlewares:
+        - vpn-only
+
     pihole:
       rule: "Host(`pihole.hypario.fr`)"
       entryPoints:
