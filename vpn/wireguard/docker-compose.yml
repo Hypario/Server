@@ -16,8 +16,9 @@ services:
       - SERVERURL=${SERVER_URL:-your.domain.com}
       - SERVERPORT=${SERVER_PORT:-51820}
       - PEERS=${PEERS:-1}
-      - PEERDNS=${PEERDNS:-auto}
+      - PEERDNS=${PEERDNS:-10.10.10.100}
       - INTERNAL_SUBNET=${INTERNAL_SUBNET:-10.10.10.0}
+      - ALLOWEDIPS=${ALLOWED_IPS:-0.0.0.0/1, 128.0.0.0/1, ::/1, 8000::/1}
     volumes:
       - ./config/wireguard:/config
       - /lib/modules:/lib/modules
