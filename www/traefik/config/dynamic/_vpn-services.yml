@@ -5,3 +5,8 @@ http:
       loadBalancer:
         servers:
           - url: "http://pihole:80"
+
+    forgejo:
+      loadBalancer:
+        servers:
+          - url: "http://forgejo:3000"

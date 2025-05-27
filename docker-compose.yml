@@ -4,3 +4,4 @@ include:
   - ./www/drive/docker-compose.yml
   - ./www/portainer/docker-compose.yml
   - ./www/kuma/docker-compose.yml
+  - ./www/forgejo/docker-compose.yml

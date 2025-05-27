@@ -1,0 +1,22 @@
+services:
+  forgejo:
+    depends_on:
+      - wireguard
+      - traefik
+    image: 'codeberg.org/forgejo/forgejo:11'
+    container_name: forgejo
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+    restart: unless-stopped
+    networks:
+      wireguard:
+          ipv4_address: ${WIREGUARD_IP:-10.10.10.6}
+      traefik:
+    volumes:
+      - ./data:/data
+    ports:
+      - '222:22'
+networks:
+  traefik:
+    external: true

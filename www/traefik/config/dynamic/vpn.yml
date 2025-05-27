@@ -10,3 +10,13 @@ http:
         certResolver: letsencryptresolver
       middlewares:
         - vpn-only
+
+    forgejo:
+      rule: "Host(`forgejo.hypario.fr`)"
+      entryPoints:
+        - websecure
+      service: forgejo
+      tls:
+        certResolver: letsencryptresolver
+      middlewares:
+        - vpn-only

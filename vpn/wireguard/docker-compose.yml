@@ -43,6 +43,7 @@ services:
       - TZ=${TIMEZONE:-Europe/Paris}
       - FTLCONF_webserver_api_password=${PIHOLE_PASSWORD:-yourpassword}
       - ServerIP={INTERNAL_PIHOLE_IP:-10.10.10.100}
+      - FTLCONF_misc_etc_dnsmasq_d=true
     volumes:
       - ./config/pihole:/etc/pihole
       - ./data/dnsmasq.d/:/etc/dnsmasq.d/
