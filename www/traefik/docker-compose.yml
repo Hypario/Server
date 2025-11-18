@@ -2,7 +2,7 @@ services:
   traefik:
     depends_on:
       - wireguard
-    image: "traefik:v2.9"
+    image: "traefik:latest"
     container_name: "traefik"
     restart: unless-stopped
     ports:
